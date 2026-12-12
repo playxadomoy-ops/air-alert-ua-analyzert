@@ -58,6 +58,9 @@ jobs:
             echo "::warning::No PROVISIONING_DATA secret -- this APK is NOT provisioned for any server."
           fi
 
+      - name: Prepare Android build template (adds the manifest entry Android text-to-speech needs)
+        run: python tools/prepare_build_template.py
+
       - name: Build APK
         run: |
           flet build apk .  \
